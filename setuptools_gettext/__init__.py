@@ -23,6 +23,7 @@
 import logging
 import os
 import sys
+import tomllib
 
 from setuptools import Command
 from setuptools.dist import Distribution
@@ -489,13 +490,11 @@ def has_gettext(command) -> bool:
 
 
 def _load_pyproject_toml(path: str = "pyproject.toml") -> dict:
-    if sys.version_info[:2] >= (3, 11):
-        from tomllib import load as toml_load
-    else:
-        from tomli import load as toml_load
     try:
         with open(path, "rb") as f:
-            return toml_load(f).get("tool", {}).get("setuptools-gettext") or {}
+            return (
+                tomllib.load(f).get("tool", {}).get("setuptools-gettext") or {}
+            )
     except FileNotFoundError:
         return {}
 
